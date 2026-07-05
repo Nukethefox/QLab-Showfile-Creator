@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QLab Showfile Creator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>QLab Showfile Creator</h1>
+        <div class="actions">
+            <input type="file" id="jsonInput" accept=".json" hidden>
+            <button id="importBtn" class="btn primary">Import JSON</button>
+            <button id="exportBtn" class="btn success" disabled>Export AppleScript</button>
+            <button id="statsBtn" class="btn primary" disabled>Workspace stats</button>
+        </div>
+    </header>
+    <p>1. Import the JSON from my other tool "My cue arranger".<br>2. Check the preview and export the AppleScript. <br>3. Create a new QLab Workspace and run the AppleScript (while QLab is open).<br>4. Once imported, check on QLab that everything is correct and done!<br><br> -> Lightning cues will be imported as Network cues for OSC messages.<br> -> Audio Stop and Video start/stop cues will be imported alongside with corresponding fade cues (for level or opacity). <br> -> Fade-outs have also been included for previous videos that may still be playing (before next video).</p>
+    <div class="color-selectors">
+    <label>Network cues:
+        <select id="colorNet">
+            <option value="yellow" selected>Yellow</option>
+            <option value="red">Red</option><option value="orange">Orange</option><option value="green">Green</option>
+            <option value="cyan">Cyan</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="magenta">Magenta</option>
+        </select>
+    </label>
+    <label>Audio cues:
+        <select id="colorAudio">
+            <option value="cyan" selected>Cyan</option>
+            <option value="red">Red</option><option value="orange">Orange</option><option value="yellow">Yellow</option>
+            <option value="green">Green</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="magenta">Magenta</option>
+        </select>
+    </label>
+    <label>Video cues:
+        <select id="colorVideo">
+            <option value="green" selected>Green</option>
+            <option value="red">Red</option><option value="orange">Orange</option><option value="yellow">Yellow</option>
+            <option value="cyan">Cyan</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="magenta">Magenta</option>
+        </select>
+    </label>
+</div>
+
+    <main>
+        <section id="metaContainer" class="meta-box hidden">
+            <h2 id="metaTitle"></h2>
+            <p id="metaTech"></p>
+        </section>
+
+        <section class="preview-container">
+            <h2>QLab Preview:</h2>
+            <div id="treeContainer" class="tree-container">
+                <div class="empty-state">Import JSON first.</div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
